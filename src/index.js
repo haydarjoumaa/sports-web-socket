@@ -1,8 +1,12 @@
 import express from "express";
 import WebSocket, { WebSocketServer } from "ws";
+import matchRouter from "./modules/matches/match.route.js";
 
 const app = express();
 const PORT = 7000;
+
+app.use(express.json());
+app.use("/matches", matchRouter);
 
 app.get("/", (req, res) => {
   res.send("Express server is running.");
